@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Tech</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="app">
+        <!-- LOADING SCREEN -->
+        <div id="loading" class="screen active">
+            <div class="loader"></div>
+            <h1>Computer Tech</h1>
+            <p>Inicializando aplicación...</p>
+        </div>
+
+        <!-- LOGIN SCREEN -->
+        <div id="login" class="screen">
+            <div class="login-container">
+                <h2>👋 Bienvenido</h2>
+                <p>Inicia sesión para continuar</p>
+                
+                <div class="login-card">
+                    <div class="login-logo">
+                        💻
+                    </div>
+                    
+                    <div id="googleSignIn" class="google-btn">
+                        <div class="google-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                        </div>
+                        <span class="google-text">Continuar con Google</span>
+                    </div>
+                    
+                    <div class="login-divider">
+                        <span>o</span>
+                    </div>
+                    
+                    <button class="btn primary" onclick="skipLogin()">
+                        <span>🚀</span> Continuar como invitado
+                    </button>
+                    
+                    <p class="login-note">
+                        Al iniciar sesión, aceptas nuestros 
+                        <a href="#" onclick="goTo('terms')">Términos</a> y 
+                        <a href="#" onclick="goTo('privacy')">Privacidad</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HEADER (solo visible después del login) -->
+        <div class="app-header" style="display: none;">
+            <div class="header-left">
+                <span id="userGreeting">💻 Computer Tech</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="goTo('profile')">👤</button>
+                <button class="icon-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+
+        <!-- MENÚ DESPLEGABLE -->
+        <div id="topMenu" class="top-menu">
+            <button onclick="goTo('settings')">⚙️ Ajustes</button>
+            <button onclick="goTo('about')">ℹ️ Acerca de</button>
+            <button onclick="goTo('terms')">📄 Términos</button>
+            <button onclick="goTo('privacy')">🔒 Privacidad</button>
+            <button onclick="logout()">🚪 Cerrar sesión</button>
+        </div>
+
+        <!-- HOME -->
+        <div id="home" class="screen">
+            <h2 id="welcomeText">Bienvenido</h2>
+            <p>Soporte técnico profesional</p>
+
+            <button class="btn primary" onclick="goTo('chat')">
+                <span>🤖</span> Chatbot IA
+            </button>
+            <button class="btn success" onclick="openWhatsApp()">
+                <span>💬</span> WhatsApp
+            </button>
+            <button class="btn danger" onclick="callCompany()">
+                <span>📞</span> Llamar
+            </button>
+            <button class="btn" onclick="goTo('settings')">
+                <span>⚙️</span> Ajustes
+            </button>
+        </div>
+
+        <!-- PERFIL -->
+        <div id="profile" class="screen">
+            <h3>👤 Perfil</h3>
+            <div class="profile-card">
+                <img id="profilePreview" src="https://ui-avatars.com/api/?name=Usuario&background=4f46e5&color=fff&size=100">
+                
+                <div id="profileInfo">
+                    <p><strong id="userName">Usuario</strong></p>
+                    <p id="userEmail" class="email"></p>
+                </div>
+                
+                <div class="photo-buttons">
+                    <label class="btn small">
+                        📷 Cambiar foto
+                        <input type="file" accept="image/*" onchange="loadPhoto(event)" hidden>
+                    </label>
+                    <button class="btn small danger" onclick="removePhoto()">🗑️ Borrar</button>
+                </div>
+                
+                <button class="btn small primary" onclick="saveProfile()">💾 Guardar cambios</button>
+            </div>
+            <button class="btn back" onclick="goTo('home')">⬅ Volver</button>
+        </div>
+
+        <!-- CHATBOT -->
+        <div id="chat" class="screen">
+            <h3>🤖 Asistente Virtual</h3>
+            <div class="chatbox" id="chatbox"></div>
+            
+            <div class="chat-input">
+                <input id="userInput" placeholder="Escribe tu problema..." onkeypress="handleKeyPress(event)">
+                <button class="btn small" onclick="sendMessage()">📤</button>
+                <button class="btn small" onclick="startVoice()">🎤</button>
+            </div>
+            
+            <div class="quick-buttons" id="quickButtons"></div>
+            
+            <div class="chat-actions">
+                <button class="btn small" onclick="resetChat()">🔄 Reiniciar</button>
+                <button class="btn back" onclick="goTo('home')">⬅ Volver</button>
+            </div>
+        </div>
+
+        <!-- AJUSTES -->
+        <div id="settings" class="screen">
+            <h3>⚙️ Ajustes</h3>
+            
+            <div class="setting">
+                <span>🌙 Modo oscuro</span>
+                <input type="checkbox" id="darkToggle" onchange="toggleDark()">
+            </div>
+            
+            <div class="setting">
+                <span>🔔 Notificaciones</span>
+                <span class="status" id="notificationStatus">Activadas</span>
+            </div>
+            
+            <div class="setting">
+                <span>🗣️ Voz del asistente</span>
+                <span class="status">Activada</span>
+            </div>
+            
+            <button class="btn danger" onclick="clearData()">
+                <span>🗑️</span> Borrar datos
+            </button>
+            
+            <button class="btn back" onclick="goTo('home')">⬅ Volver</button>
+        </div>
+
+        <!-- ACERCA DE -->
+        <div id="about" class="screen">
+            <h3>ℹ️ Acerca de Computer Tech</h3>
+            
+            <div class="content-card">
+                <p><strong>Computer Tech</strong> es una aplicación de soporte técnico inteligente diseñada para ayudarte con problemas de computadoras y laptops.</p>
+                
+                <h4>Características principales:</h4>
+                <ul>
+                    <li>🤖 Chatbot con IA para diagnóstico</li>
+                    <li>🎙️ Soporte por voz integrado</li>
+                    <li>💬 Contacto directo con técnicos</li>
+                    <li>📞 Llamadas de emergencia</li>
+                    <li>⚙️ Configuración personalizada</li>
+                </ul>
+                
+                <h4>Versión: 2.0</h4>
+                <p>Desarrollado con ❤️ para la comunidad técnica</p>
+            </div>
+            
+            <button class="btn back" onclick="goTo('home')">⬅ Volver</button>
+        </div>
+
+        <!-- TÉRMINOS Y CONDICIONES -->
+        <div id="terms" class="screen">
+            <h3>📄 Términos y Condiciones</h3>
+            
+            <div class="content-card">
+                <h4>1. Aceptación de términos</h4>
+                <p>Al usar Computer Tech, aceptas estos términos y condiciones.</p>
+                
+                <h4>2. Servicio proporcionado</h4>
+                <p>Ofrecemos soporte técnico informativo y diagnóstico básico.</p>
+                
+                <h4>3. Limitación de responsabilidad</h4>
+                <p>No nos hacemos responsables por daños causados por seguir nuestras recomendaciones.</p>
+                
+                <h4>4. Propiedad intelectual</h4>
+                <p>Todos los derechos de la aplicación son reservados.</p>
+                
+                <h4>5. Modificaciones</h4>
+                <p>Podemos modificar estos términos en cualquier momento.</p>
+            </div>
+            
+            <button class="btn back" onclick="goTo('home')">⬅ Volver</button>
+        </div>
+
+        <!-- POLÍTICA DE PRIVACIDAD -->
+        <div id="privacy" class="screen">
+            <h3>🔒 Política de Privacidad</h3>
+            
+            <div class="content-card">
+                <h4>1. Información que recopilamos</h4>
+                <p>Solo recopilamos información que nos proporcionas voluntariamente.</p>
+                
+                <h4>2. Uso de la información</h4>
+                <p>Usamos tu información para mejorar el servicio y personalizar tu experiencia.</p>
+                
+                <h4>3. Datos almacenados</h4>
+                <p>Almacenamos localmente: nombre, foto de perfil, preferencias y historial de chat.</p>
+                
+                <h4>4. Google Sign-In</h4>
+                <p>Al iniciar sesión con Google, solo accedemos a tu nombre y correo electrónico.</p>
+                
+                <h4>5. Terceros</h4>
+                <p>No compartimos tu información con terceros sin tu consentimiento.</p>
+            </div>
+            
+            <button class="btn back" onclick="goTo('home')">⬅ Volver</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
